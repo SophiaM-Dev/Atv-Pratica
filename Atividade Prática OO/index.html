@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro Inteligente - Evolução Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+     
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+       
+        :root {
+            --bg-grad: linear-gradient(135deg,#4e73df,#1cc88a);
+            --container-bg: white;
+            --text-color: #333;
+            --card-bg: #f8f9fc;
+        }
+
+        body.dark-mode {
+            --bg-grad: linear-gradient(135deg,#2c3e50,#000000);
+            --container-bg: #222;
+            --text-color: #f4f4f4;
+            --card-bg: #333;
+        }
+
+        body { background: var(--bg-grad); min-height:100vh; display:flex; justify-content:center; align-items:center; padding: 20px; transition: 0.3s; }
+        .container { background: var(--container-bg); width:950px; padding:30px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.2); color: var(--text-color); }
+       
+        h1, h2, h3 { color: #4e73df; text-align:center; margin-bottom:15px; }
+        body.dark-mode h1 { color: #1cc88a; }
+
+        .form { display:flex; gap:10px; margin-bottom:10px; flex-wrap: wrap; }
+        input { padding:10px; border-radius:8px; border:1px solid #ccc; flex:1; min-width: 150px; }
+       
+        button { padding:10px 15px; border:none; border-radius:8px; background:#4e73df; color:white; cursor:pointer; transition:0.3s; }
+        button:hover { background:#2e59d9; transform: translateY(-2px); }
+        .btn-danger { background: #e74a3b; }
+        .btn-warning { background: #f6c23e; color: #333; }
+
+        .stats-panel {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+            margin: 20px 0; padding: 15px; background: var(--card-bg); border-radius: 10px; text-align: center; font-size: 0.9rem;
+        }
+
+        .video-area { text-align:center; margin:20px 0; }
+        video { border-radius:10px; border:3px solid #4e73df; width: 100%; max-width: 400px; }
+       
+        .drag-area { border:2px dashed #1cc88a; border-radius:10px; padding:20px; text-align:center; margin-top:20px; }
+
+        .controls { display: flex; gap: 10px; margin: 20px 0; align-items: center; }
+
+        .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:15px; margin-top:20px; }
+        .card { background: var(--card-bg); padding:15px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); text-align:center; transition:0.3s; }
+        .card img { width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:10px; border: 2px solid #4e73df; }
+       
+        .error-msg { color: #e74a3b; font-size: 12px; margin-top: -10px; margin-bottom: 10px; display: block; text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div style="display:flex; justify-content: space-between;">
+        <button onclick="toggleTema()" id="btnTema">Trocar Tema</button>
+        <button onclick="limparTudo()" class="btn-danger">Limpar Tudo</button>
+    </div>
+
+    <h1>Cadastro Inteligente Pro</h1>
+
+    <div class="stats-panel" id="statsPanel">
+        <div>Total: <b id="statTotal">0</b></div>
+        <div>Média Idade: <b id="statMedia">0</b></div>
+        <div>Maior: <b id="statMaior">0</b></div>
+        <div>Menor: <b id="statMenor">0</b></div>
+    </div>
+
+    <div class="form">
+        <input type="text" id="nome" placeholder="Nome (min. 3 letras)">
+        <input type="number" id="idade" placeholder="Idade">
+        <button id="btnCadastrar" onclick="cadastrar()">Cadastrar</button>
+    </div>
+    <span id="msgErro" class="error-msg"></span>
+
+    <div class="video-area">
+        <video id="video" autoplay></video><br>
+        <button onclick="ativarCamera()"> Ativar Câmera</button>
+        <button onclick="capturarFoto()"> Capturar Foto</button>
+        
+         
+        <canvas id="canvas" style="display:none;"></canvas>
+    </div>
+
+    <div class="drag-area" id="dragArea">Arraste a foto capturada aqui</div>
+
+    <hr style="margin: 20px 0; opacity: 0.2;">
+
+    <div class="controls">
+        <input type="text" id="inputBusca" placeholder=" Buscar por nome..." oninput="filtrar()">
+        <button onclick="alternarOrdem()" id="btnOrdem">Idade: ASC</button>
+    </div>
+
+    <h2>Usuários Cadastrados</h2>
+    <div class="cards" id="listaUsuarios"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
